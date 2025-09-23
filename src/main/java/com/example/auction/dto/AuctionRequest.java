@@ -2,8 +2,6 @@ package com.example.auction.dto;
 
 import java.util.Date;
 
-import com.example.auction.model.Auction;
-
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

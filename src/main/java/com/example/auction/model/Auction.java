@@ -20,7 +20,7 @@ public class Auction {
     private Date startTime;
     private Date endTime;
 
-    //constructors, getters, setters
+    //constructors
     public Auction() {}
     public Auction(String title, String description, Double startingPrice, Long sellerId, Date startTime, Date endTime) {
         this.title = title;
