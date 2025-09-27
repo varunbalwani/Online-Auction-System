@@ -6,6 +6,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.example.auction.controller.AuctionWebSocketController;
 import com.example.auction.dto.BidRequest;
 import com.example.auction.model.Auction;
 import com.example.auction.model.Bid;
@@ -16,10 +17,12 @@ import com.example.auction.repository.BidRepository;
 public class BidService {
     private final BidRepository bidRepository;
     private final AuctionRepository auctionRepository;
+    private final AuctionWebSocketController webSocketController;
 
-    public BidService(BidRepository bidRepository, AuctionRepository auctionRepository) {
+    public BidService(BidRepository bidRepository, AuctionRepository auctionRepository, AuctionWebSocketController webSocketController) {
         this.bidRepository = bidRepository;
         this.auctionRepository = auctionRepository;
+        this.webSocketController = webSocketController;
     }
     public String placeBid(Long auctionId, BidRequest bidRequest) {
         // Logic to place a bid
@@ -32,6 +35,7 @@ public class BidService {
 
         auction.setCurrentPrice(bidRequest.getAmount());
         auctionRepository.save(auction);
+        webSocketController.SendBidUpdate(auctionId, bid);
         return "Bid placed successfully for auction: " + auctionId;
     }
 
