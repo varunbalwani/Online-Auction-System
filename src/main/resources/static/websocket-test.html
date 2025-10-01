@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>WebSocket Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+  </head>
+  <body>
+    <h2>WebSocket Test</h2>
+    <div>
+      <label>Auction ID:</label>
+      <input type="number" id="auctionId" value="1" />
+      <button onclick="connect()">Connect</button>
+      <button onclick="disconnect()">Disconnect</button>
+    </div>
+    <div>
+      <h3>Messages:</h3>
+      <pre id="messages"></pre>
+    </div>
+
+    <script>
+      let stompClient = null;
+
+      function connect() {
+        const auctionId = document.getElementById("auctionId").value;
+        const socket = new SockJS("http://localhost:8080/ws-auction");
+        stompClient = Stomp.over(socket);
+
+        stompClient.connect({}, function (frame) {
+          console.log("Connected: " + frame);
+
+          // Subscribe to auction updates
+          stompClient.subscribe(
+            "/topic/auction/" + auctionId,
+            function (message) {
+              showMessage("Received bid: " + message.body);
+            }
+          );
+
+          // Subscribe to auction status updates
+          stompClient.subscribe(
+            "/topic/auction/" + auctionId + "/status",
+            function (message) {
+              showMessage("Status update: " + message.body);
+            }
+          );
+        });
+      }
+
+      function disconnect() {
+        if (stompClient !== null) {
+          stompClient.disconnect();
+        }
+        console.log("Disconnected");
+      }
+
+      function showMessage(message) {
+        const messages = document.getElementById("messages");
+        messages.innerHTML += message + "\n";
+      }
+    </script>
+  </body>
+</html>

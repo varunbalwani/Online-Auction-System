@@ -6,17 +6,14 @@ import org.springframework.stereotype.Controller;
 
 import com.example.auction.dto.BidRequest;
 import com.example.auction.model.Bid;
-import com.example.auction.service.BidService;
 
 @Controller
 public class AuctionWebSocketController {
 
     private final SimpMessagingTemplate messagingTemplate;
-    private final BidService bidService;
 
-    public AuctionWebSocketController(SimpMessagingTemplate messagingTemplate, BidService bidService) {
+    public AuctionWebSocketController(SimpMessagingTemplate messagingTemplate) {
         this.messagingTemplate = messagingTemplate;
-        this.bidService = bidService;
     }
 
     // When a user places a bid (client → backend)
